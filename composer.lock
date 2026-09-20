@@ -8,16 +8,16 @@
     "packages": [
         {
             "name": "sentience/database",
-            "version": "v2.13.2",
+            "version": "2.27.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Sentience-Framework/database.git",
-                "reference": "06fac3fe106aa92f7611c50b1f8ffed3069b082d"
+                "reference": "a1cc7952793d7afb938f07c70348d9f99fe4a002"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Sentience-Framework/database/zipball/06fac3fe106aa92f7611c50b1f8ffed3069b082d",
-                "reference": "06fac3fe106aa92f7611c50b1f8ffed3069b082d",
+                "url": "https://api.github.com/repos/Sentience-Framework/database/zipball/a1cc7952793d7afb938f07c70348d9f99fe4a002",
+                "reference": "a1cc7952793d7afb938f07c70348d9f99fe4a002",
                 "shasum": ""
             },
             "require": {
@@ -33,9 +33,9 @@
             "description": "The database connector for the Sentience framework",
             "support": {
                 "issues": "https://github.com/Sentience-Framework/database/issues",
-                "source": "https://github.com/Sentience-Framework/database/tree/v2.13.2"
+                "source": "https://github.com/Sentience-Framework/database/tree/2.27.0"
             },
-            "time": "2026-04-28T21:18:26+00:00"
+            "time": "2026-09-15T12:38:51+00:00"
         }
     ],
     "packages-dev": [

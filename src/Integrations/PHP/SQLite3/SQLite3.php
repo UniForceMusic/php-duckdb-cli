@@ -19,8 +19,8 @@ class SQLite3 extends \SQLite3
         $readOnly = $flags == SQLITE3_OPEN_READONLY;
 
         $this->duckdb = $filename !== ':memory:'
-            ? DuckDB::file($filename, $readOnly, Mode::JSON, static::$binary)
-            : DuckDB::memory(Mode::JSON, static::$binary);
+            ? DuckDB::file($filename, $readOnly, Mode::JSON, true, static::$binary)
+            : DuckDB::memory(Mode::JSON, true, static::$binary);
 
         if (!empty($encryptionKey)) {
             throw new \SQLite3Exception('database encryption is not supported');

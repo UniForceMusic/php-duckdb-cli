@@ -6,6 +6,7 @@ use Closure;
 use Sentience\Database\Databases\DatabaseAbstract;
 use Sentience\Database\Queries\Interfaces\Sql;
 use Sentience\Database\Queries\Objects\Raw;
+use Sentience\Database\Schemas\PgSQLSchema;
 
 class DuckDBDatabase extends DatabaseAbstract
 {
@@ -40,7 +41,9 @@ class DuckDBDatabase extends DatabaseAbstract
 
         $dialect = new DuckDBDialect($driver, $version, $options);
 
-        return new static($adapter, $dialect);
+        $schema = $driver->schema();
+
+        return new static($adapter, $dialect, $schema);
     }
 
     public static function memory(
@@ -62,7 +65,9 @@ class DuckDBDatabase extends DatabaseAbstract
 
         $dialect = new DuckDBDialect($driver, $version, $options);
 
-        return new static($adapter, $dialect);
+        $schema = $driver->schema();
+
+        return new static($adapter, $dialect, $schema);
     }
 
     public function dotCommand(string $command): void

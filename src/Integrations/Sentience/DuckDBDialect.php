@@ -18,7 +18,7 @@ class DuckDBDialect extends PgSQLDialect
 
         $this->duckDbVersion = $this->version;
 
-        parent::__construct(Driver::PGSQL, '10.0', $options);
+        parent::__construct(Driver::PgSQL, '10.0', $options);
     }
 
     public function createSequence(
@@ -62,7 +62,7 @@ class DuckDBDialect extends PgSQLDialect
 
     protected function buildConditionRegex(string &$query, array &$params, Condition $condition): void
     {
-        if ($condition->condition == ConditionEnum::NOT_REGEX) {
+        if ($condition->condition == ConditionEnum::NotRegex) {
             $query .= 'NOT ';
         }
 
@@ -77,7 +77,7 @@ class DuckDBDialect extends PgSQLDialect
     public function type(TypeEnum $type, ?int $size = null): string
     {
         return match ($type) {
-            TypeEnum::INT => $size > 32 ? 'INT64' : 'INT32',
+            TypeEnum::Int => $size > 32 ? 'INT64' : 'INT32',
             default => parent::type($type, $size)
         };
     }

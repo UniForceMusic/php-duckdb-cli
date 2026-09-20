@@ -29,7 +29,7 @@ class CreateTableQuery extends \Sentience\Database\Queries\CreateTableQuery
                     $this->database->exec($sequenceQuery->toSql($this->dialect));
                 }
 
-                $bigIntType = $this->dialect->type(TypeEnum::INT, 64);
+                $bigIntType = $this->dialect->type(TypeEnum::Int, 64);
 
                 foreach ($this->columns as $column) {
                     if (!array_key_exists($column->name, $sequences)) {
@@ -119,7 +119,7 @@ class CreateTableQuery extends \Sentience\Database\Queries\CreateTableQuery
     protected function getTable(string|array|Raw $table): string
     {
         if ($table instanceof Raw) {
-            return $table->sql;
+            return $table->sql($this->dialect);
         }
 
         if (is_array($table)) {
