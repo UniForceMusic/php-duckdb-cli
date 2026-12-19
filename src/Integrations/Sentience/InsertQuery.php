@@ -3,6 +3,7 @@
 namespace UniForceMusic\PHPDuckDBCLI\Integrations\Sentience;
 
 use Sentience\Database\Queries\Objects\QueryWithParams;
+use Sentience\Database\Queries\Objects\Statement;
 
 /**
  * @property DuckDBDatabase $database
@@ -10,12 +11,12 @@ use Sentience\Database\Queries\Objects\QueryWithParams;
  */
 class InsertQuery extends \Sentience\Database\Queries\InsertQuery
 {
-    public function toQueryWithParams(): QueryWithParams
+    public function toStatement(): Statement
     {
         if ($this->lastInsertId && (is_null($this->returning) || count($this->returning) > 0)) {
             $this->returning[] = $this->lastInsertId;
         }
 
-        return parent::toQueryWithParams();
+        return parent::toStatement();
     }
 }

@@ -5,8 +5,6 @@ namespace UniForceMusic\PHPDuckDBCLI\Integrations\Sentience;
 use Closure;
 use Sentience\Database\Databases\DatabaseAbstract;
 use Sentience\Database\Queries\Interfaces\Sql;
-use Sentience\Database\Queries\Objects\Raw;
-use Sentience\Database\Schemas\PgSQLSchema;
 
 class DuckDBDatabase extends DatabaseAbstract
 {

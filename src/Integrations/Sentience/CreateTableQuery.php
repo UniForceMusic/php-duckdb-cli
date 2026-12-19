@@ -6,6 +6,7 @@ use Sentience\Database\Queries\Enums\TypeEnum;
 use Sentience\Database\Queries\Objects\Column;
 use Sentience\Database\Queries\Objects\QueryWithParams;
 use Sentience\Database\Queries\Objects\Raw;
+use Sentience\Database\Queries\Objects\Statement;
 use Sentience\Database\Queries\Query;
 use Sentience\Database\Results\ResultInterface;
 
@@ -65,7 +66,7 @@ class CreateTableQuery extends \Sentience\Database\Queries\CreateTableQuery
             '; ',
             [
                 ...array_map(
-                    fn(QueryWithParams $queryWithParams): string => $queryWithParams->toSql($this->dialect),
+                    fn(Statement $statement): string => $statement->rawSql($this->dialect),
                     $sequenceQueries
                 ),
                 $query

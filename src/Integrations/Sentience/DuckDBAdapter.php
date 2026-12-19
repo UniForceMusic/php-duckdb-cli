@@ -3,6 +3,7 @@
 namespace UniForceMusic\PHPDuckDBCLI\Integrations\Sentience;
 
 use Closure;
+use Sentience\Database\Queries\Objects\Statement;
 use Throwable;
 use Sentience\Database\Adapters\AdapterAbstract;
 use Sentience\Database\Dialects\DialectInterface;
@@ -86,9 +87,9 @@ class DuckDBAdapter extends AdapterAbstract
         }
     }
 
-    public function queryWithParams(DialectInterface $dialect, QueryWithParams $queryWithParams, bool $emulatePrepare): DuckDBResult
+    public function statement(DialectInterface $dialect, Statement $statement, bool $emulatePrepare): DuckDBResult
     {
-        $query = $queryWithParams->toSql($dialect);
+        $query = $statement->rawSql($dialect);
 
         return $this->query($query);
     }

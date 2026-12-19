@@ -8,7 +8,7 @@ use Sentience\Database\DriverInterface;
 use Sentience\Database\Queries\Enums\ConditionEnum;
 use Sentience\Database\Queries\Enums\TypeEnum;
 use Sentience\Database\Queries\Objects\Condition;
-use Sentience\Database\Queries\Objects\QueryWithParams;
+use Sentience\Database\Queries\Objects\Statement;
 
 class DuckDBDialect extends PgSQLDialect
 {
@@ -25,7 +25,7 @@ class DuckDBDialect extends PgSQLDialect
         bool $ifNotExists,
         bool $orReplace,
         string $name
-    ): QueryWithParams {
+    ): Statement {
         $query = 'CREATE';
 
         if ($orReplace) {
@@ -41,13 +41,13 @@ class DuckDBDialect extends PgSQLDialect
         $query .= ' ';
         $query .= $this->escapeIdentifier($name);
 
-        return new QueryWithParams($query);
+        return new Statement($query);
     }
 
     public function dropSequence(
         bool $ifExists,
         string $name
-    ): QueryWithParams {
+    ): Statement {
         $query = 'DROP SEQUENCE';
 
         if ($ifExists) {
@@ -57,7 +57,7 @@ class DuckDBDialect extends PgSQLDialect
         $query .= ' ';
         $query .= $this->escapeIdentifier($name);
 
-        return new QueryWithParams($query);
+        return new Statement($query);
     }
 
     protected function buildConditionRegex(string &$query, array &$params, Condition $condition): void
@@ -77,7 +77,7 @@ class DuckDBDialect extends PgSQLDialect
     public function type(TypeEnum $type, ?int $size = null): string
     {
         return match ($type) {
-            TypeEnum::Int => $size > 32 ? 'INT64' : 'INT32',
+            TypeEnum::Int => $size > 32 ? 'int64' : 'int32',
             default => parent::type($type, $size)
         };
     }
